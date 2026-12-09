@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIG-CDA | Revisiones</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/assets/css/admin/revisiones.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div style="padding: 16px 24px; margin-bottom: 12px;">
+            <span style="color: #e53935; font-weight: 700; font-size: 18px;">🚗 SIG-CDA</span>
+        </div>
+        <a href="/pages/admin/dashboard.html"><i class="bi bi-grid"></i> Dashboard</a>
+        <a href="/pages/admin/usuarios.html"><i class="bi bi-people"></i> Usuarios</a>
+        <a href="/pages/admin/vehiculos.html"><i class="bi bi-car-front"></i> Vehículos</a>
+        <a href="/pages/admin/revisiones.html" class="active"><i class="bi bi-clipboard-check"></i> Revisiones</a>
+        <div style="position: absolute; bottom: 20px; width: 100%;">
+            <a href="#" onclick="cerrarSesion()"><i class="bi bi-box-arrow-left"></i> Cerrar sesión</a>
+        </div>
+    </div>
+
+    <!-- Contenido -->
+    <div class="main-content">
+        <div class="page-title">Gestión de Revisiones</div>
+        <div class="page-subtitle">Programa y administra las revisiones vehiculares</div>
+
+        <!-- Formulario -->
+        <div class="card">
+            <div class="card-header">Programar nueva revisión</div>
+            <div class="card-body">
+                <div class="alert alert-danger" id="error-msg"></div>
+                <div class="alert alert-success" id="success-msg"></div>
+
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Vehículo *</label>
+                        <select class="form-select" id="id_vehiculo">
+                            <option value="">Selecciona un vehículo</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Técnico *</label>
+                        <select class="form-select" id="id_tecnico">
+                            <option value="">Selecciona un técnico</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Tipo de revisión *</label>
+                        <select class="form-select" id="tipo_revision">
+                            <option value="">Selecciona</option>
+                            <option value="tecnico_mecanica">Técnico Mecánica</option>
+                            <option value="gases">Gases</option>
+                            <option value="preventiva">Preventiva</option>
+                            <option value="reinspeccion">Reinspección</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Fecha *</label>
+                        <input type="date" class="form-control" id="fecha_revision">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Hora</label>
+                        <input type="time" class="form-control" id="hora_revision">
+                    </div>
+                </div>
+                <div class="row mb-4">
+                    <div class="col-md-8">
+                        <label class="form-label">Observaciones</label>
+                        <textarea class="form-control" id="observaciones" rows="2" placeholder="Observaciones previas..."></textarea>
+                    </div>
+                </div>
+
+                <button class="btn-registrar" onclick="programarRevision()">
+                    <i class="bi bi-calendar-plus me-2"></i>Programar Revisión
+                </button>
+            </div>
+        </div>
+
+        <!-- Tabla -->
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>Revisiones registradas</span>
+                <button class="btn-registrar btn-sm" onclick="cargarRevisiones()">
+                    <i class="bi bi-arrow-clockwise"></i> Actualizar
+                </button>
+            </div>
+            <div class="card-body p-0">
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ps-4">Placa</th>
+                            <th>Vehículo</th>
+                            <th>Propietario</th>
+                            <th>Técnico</th>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Tipo</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-revisiones">
+                        <tr><td colspan="8" class="text-center py-4" style="color:#555">Cargando...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/assets/js/config.js"></script>
+    <script src="/assets/js/pages/admin/revisiones.js"></script>
+</body>
+</html>

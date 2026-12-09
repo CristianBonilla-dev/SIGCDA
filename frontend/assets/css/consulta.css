@@ -1,0 +1,77 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    background-color: #000000;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', sans-serif;
+    padding: 40px 20px;
+}
+.logo-box {
+    background-color: #e53935;
+    border-radius: 20px;
+    width: 80px; height: 80px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+}
+.logo-box i { font-size: 40px; color: white; }
+.titulo { color: white; font-size: 32px; font-weight: 700; margin-bottom: 4px; }
+.subtitulo { color: #aaaaaa; font-size: 14px; margin-bottom: 32px; }
+.card {
+    background: white; border-radius: 16px;
+    padding: 40px; width: 100%; max-width: 560px;
+    border: none; box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    margin-bottom: 24px;
+}
+.card-title { font-size: 22px; font-weight: 700; color: #111; margin-bottom: 4px; }
+.card-subtitle { font-size: 13px; color: #888; margin-bottom: 24px; }
+.form-label { font-weight: 600; font-size: 14px; color: #333; }
+.input-group-text { background: white; border-right: none; color: #aaa; }
+.form-control { border-left: none; box-shadow: none !important; }
+.input-group { border-radius: 8px; overflow: hidden; }
+.input-group:focus-within { outline: 2px solid #e53935; border-radius: 8px; }
+.btn-consultar {
+    background-color: #e53935; color: white;
+    border: none; width: 100%; padding: 14px;
+    font-size: 16px; font-weight: 600; border-radius: 8px;
+    margin-top: 8px; transition: background 0.2s; cursor: pointer;
+}
+.btn-consultar:hover { background-color: #c62828; }
+.volver-link { text-align: center; margin-top: 16px; }
+.volver-link a { color: #e53935; font-weight: 600; text-decoration: none; font-size: 14px; }
+.alert-msg { display: none; border-radius: 8px; font-size: 14px; margin-bottom: 16px; }
+
+/* Resultado */
+.resultado-card {
+    background: white; border-radius: 16px;
+    padding: 32px; width: 100%; max-width: 560px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    display: none;
+}
+.resultado-titulo { font-size: 18px; font-weight: 700; color: #111; margin-bottom: 20px; }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+.info-item label { font-size: 11px; color: #888; text-transform: uppercase; font-weight: 600; display: block; margin-bottom: 4px; }
+.info-item span { font-size: 14px; font-weight: 600; color: #333; }
+.resultado-badge {
+    display: inline-block; padding: 8px 20px; border-radius: 20px;
+    font-size: 14px; font-weight: 700;
+}
+.badge-aprobado { background-color: #e8f5e9; color: #28a745; border: 1px solid #c8e6c9; }
+.badge-rechazado { background-color: #ffebee; color: #e53935; border: 1px solid #ffcdd2; }
+.items-titulo { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 12px; margin-top: 24px; }
+.item-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid #f5f5f5;
+}
+.item-row:last-child { border-bottom: none; }
+.item-nombre { font-size: 14px; color: #333; text-transform: capitalize; }
+.item-obs { font-size: 12px; color: #888; }
+.item-resultado-ap { color: #28a745; font-weight: 600; font-size: 13px; }
+.item-resultado-re { color: #e53935; font-weight: 600; font-size: 13px; }
+.tecnico-info {
+    margin-top: 20px; padding: 12px 16px;
+    background: #f8f8f8; border-radius: 10px;
+    font-size: 13px; color: #555;
+}

@@ -1,0 +1,115 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    background-color: #000000;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+.logo-box {
+    background-color: #e53935;
+    border-radius: 20px;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+.logo-box i {
+    font-size: 40px;
+    color: white;
+}
+.titulo {
+    color: white;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+.subtitulo {
+    color: #aaaaaa;
+    font-size: 14px;
+    margin-bottom: 32px;
+}
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 40px;
+    width: 100%;
+    max-width: 460px;
+    border: none;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.card-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 4px;
+}
+.card-subtitle {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 28px;
+}
+.form-label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+}
+.input-group-text {
+    background: white;
+    border-right: none;
+    color: #aaa;
+}
+.form-control {
+    border-left: none;
+    box-shadow: none !important;
+}
+.form-control:focus {
+    border-color: #ced4da;
+}
+.input-group:focus-within {
+    outline: 2px solid #e53935;
+    border-radius: 8px;
+}
+.input-group {
+    border-radius: 8px;
+    overflow: hidden;
+}
+.btn-ingresar {
+    background-color: #e53935;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    margin-top: 8px;
+    transition: background 0.2s;
+}
+.btn-ingresar:hover {
+    background-color: #c62828;
+    color: white;
+}
+.consulta-link {
+    text-align: center;
+    margin-top: 20px;
+}
+.consulta-link a {
+    color: #e53935;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 14px;
+}
+.consulta-link a:hover {
+    color: #c62828;
+}
+.alert {
+    display: none;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 16px;
+}

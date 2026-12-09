@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIG-CDA | Consulta de Vehículo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/assets/css/consulta.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Logo -->
+    <div class="logo-box"><i class="bi bi-car-front-fill"></i></div>
+    <div class="titulo">SIG-CDA</div>
+    <div class="subtitulo">Consulta el estado de tu vehículo</div>
+
+    <!-- Formulario -->
+    <div class="card">
+        <div class="card-title">Consultar Vehículo</div>
+        <div class="card-subtitle">Ingresa la placa y tu documento de identidad</div>
+
+        <div class="alert alert-danger alert-msg" id="error-msg"></div>
+
+        <div class="mb-3">
+            <label class="form-label">Placa del vehículo</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-car-front"></i></span>
+                <input type="text" class="form-control" id="placa" placeholder="Ej: ABC123">
+            </div>
+        </div>
+        <div class="mb-4">
+            <label class="form-label">Documento del propietario</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
+                <input type="text" class="form-control" id="documento" placeholder="Ej: 12345678">
+            </div>
+        </div>
+
+        <button class="btn-consultar" onclick="consultarVehiculo()">
+            <i class="bi bi-search me-2"></i>Consultar Estado
+        </button>
+
+        <div class="volver-link mt-3">
+            <a href="/">← Volver al inicio</a>
+        </div>
+    </div>
+
+    <!-- Resultado -->
+    <div class="resultado-card" id="resultado-card">
+        <div class="resultado-titulo">Resultado de la Revisión</div>
+
+        <div class="info-grid">
+            <div class="info-item"><label>Placa</label><span id="res-placa"></span></div>
+            <div class="info-item"><label>Vehículo</label><span id="res-vehiculo"></span></div>
+            <div class="info-item"><label>Propietario</label><span id="res-propietario"></span></div>
+            <div class="info-item"><label>Fecha</label><span id="res-fecha"></span></div>
+            <div class="info-item"><label>Tipo</label><span id="res-tipo"></span></div>
+            <div class="info-item">
+                <label>Resultado</label>
+                <span id="res-resultado"></span>
+            </div>
+        </div>
+
+        <div id="res-obs" style="font-size:13px;color:#888;margin-bottom:8px;"></div>
+
+        <div class="items-titulo">Ítems de Inspección</div>
+        <div id="lista-items"></div>
+
+        <div class="tecnico-info">
+            <i class="bi bi-person-check me-2"></i>
+            Revisión realizada por: <strong id="res-tecnico"></strong>
+        </div>
+    </div>
+
+    <script src="/assets/js/config.js"></script>
+    <script src="/assets/js/pages/consulta.js"></script>
+</body>
+</html>

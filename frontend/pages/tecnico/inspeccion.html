@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIG-CDA | Inspección</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/assets/css/tecnico/inspeccion.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon"><i class="bi bi-car-front-fill"></i></div>
+            <div>
+                <div class="brand-text">SIG-CDA</div>
+                <div class="brand-role">Técnico</div>
+            </div>
+        </div>
+        <a href="/pages/tecnico/revisiones.html" class="nav-item">
+            <i class="bi bi-arrow-left"></i> Volver a Revisiones
+        </a>
+        <div class="sidebar-bottom">
+            <button class="btn-logout" onclick="cerrarSesion()">
+                <i class="bi bi-box-arrow-left"></i> Cerrar Sesión
+            </button>
+        </div>
+    </div>
+
+    <!-- Main -->
+    <div class="main-content">
+        <div class="page-title">Realizar Inspección</div>
+        <div class="page-subtitle">Registra el resultado de cada ítem de inspección</div>
+
+        <!-- Info del vehículo -->
+        <div class="info-card" id="info-vehiculo">
+            <div class="info-card-title">📋 Información del Vehículo</div>
+            <div class="info-row" id="datos-vehiculo">
+                <div class="info-item"><label>Cargando...</label></div>
+            </div>
+        </div>
+
+        <!-- Ítems de inspección -->
+        <div class="info-card">
+            <div class="info-card-title">🔍 Ítems de Inspección</div>
+            <div class="alert alert-danger alert-msg" id="error-msg"></div>
+            <div class="alert alert-success alert-msg" id="success-msg"></div>
+            <div id="lista-items"></div>
+
+            <!-- Observaciones generales -->
+            <div class="mt-4 mb-4">
+                <label style="font-size:14px;font-weight:600;color:#333;margin-bottom:8px;display:block;">
+                    Observaciones generales
+                </label>
+                <textarea class="obs-general" id="observaciones-generales" rows="3"
+                    placeholder="Escribe observaciones generales del vehículo..."></textarea>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-2">
+                    <button class="btn-volver" onclick="window.location.href='/pages/tecnico/revisiones.html'">
+                        ← Volver
+                    </button>
+                </div>
+                <div class="col-md-8">
+                    <button class="btn-guardar" onclick="guardarInspeccion()">
+                        <i class="bi bi-check-circle me-2"></i>Guardar Inspección
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/assets/js/config.js"></script>
+    <script src="/assets/js/pages/tecnico/inspeccion.js"></script>
+</body>
+</html>

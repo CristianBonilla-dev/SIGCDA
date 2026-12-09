@@ -1,4 +1,16 @@
-venv/
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+venv/
+.venv/
+
+# Variables de entorno (credenciales)
 .env
+*.env
+!.env.example
+
+# Editores / sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
