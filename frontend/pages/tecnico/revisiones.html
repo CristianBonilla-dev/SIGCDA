@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIG-CDA | Técnico</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/assets/css/tecnico/revisiones.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon"><i class="bi bi-car-front-fill"></i></div>
+            <div>
+                <div class="brand-text">SIG-CDA</div>
+                <div class="brand-role">Técnico</div>
+            </div>
+        </div>
+        <a href="/pages/tecnico/revisiones.html" class="nav-item active">
+            <i class="bi bi-clipboard-check"></i> Revisiones Asignadas
+        </a>
+        <div class="sidebar-bottom">
+            <button class="btn-logout" onclick="cerrarSesion()">
+                <i class="bi bi-box-arrow-left"></i> Cerrar Sesión
+            </button>
+        </div>
+    </div>
+
+    <!-- Main -->
+    <div class="main-content">
+        <div class="page-title">Revisiones Asignadas</div>
+        <div class="page-subtitle">Gestiona tus inspecciones programadas</div>
+
+        <!-- Métricas -->
+        <div class="row mb-4">
+            <div class="col-md-4 mb-3">
+                <div class="metric-card">
+                    <div>
+                        <div class="metric-label">Revisiones Asignadas</div>
+                        <div class="metric-value" id="total-asignadas">0</div>
+                    </div>
+                    <div class="metric-icon icon-red"><i class="bi bi-clipboard-list"></i></div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="metric-card">
+                    <div>
+                        <div class="metric-label">Completadas</div>
+                        <div class="metric-value" id="total-completadas">0</div>
+                    </div>
+                    <div class="metric-icon icon-dark"><i class="bi bi-check-circle"></i></div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="metric-card">
+                    <div>
+                        <div class="metric-label">Pendientes</div>
+                        <div class="metric-value" id="total-pendientes">0</div>
+                    </div>
+                    <div class="metric-icon icon-red-outline"><i class="bi bi-clock"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pendientes -->
+        <div class="section-card">
+            <div class="section-title">
+                <i class="bi bi-clock-fill text-danger"></i> Revisiones Pendientes
+            </div>
+            <div id="lista-pendientes">
+                <div class="empty-state">Cargando...</div>
+            </div>
+        </div>
+
+        <!-- Completadas -->
+        <div class="section-card">
+            <div class="section-title">
+                <i class="bi bi-check-circle-fill text-success"></i> Revisiones Completadas
+            </div>
+            <table class="table mb-0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Placa</th>
+                        <th>Vehículo</th>
+                        <th>Fecha</th>
+                        <th>Tipo</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-completadas">
+                    <tr><td colspan="6" class="empty-state">Cargando...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/assets/js/config.js"></script>
+    <script src="/assets/js/pages/tecnico/revisiones.js"></script>
+</body>
+</html>
